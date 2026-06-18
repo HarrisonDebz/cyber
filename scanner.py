@@ -28,6 +28,10 @@ def main():
     parser.add_argument("-t", "--threads", type=int, default=100, help="Number of threads (default: 100)")
     parser.add_argument("--timeout", type=float, default=1.0, help="Connection timeout in seconds (default: 1.0)")
 
+    if len(sys.argv) == 1:
+        parser.print_help()
+        sys.exit(1)
+
     args = parser.parse_args()
     target_ip = args.target
     try:
